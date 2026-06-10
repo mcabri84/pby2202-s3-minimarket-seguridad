@@ -1,0 +1,36 @@
+EVIDENCIA DE PRUEBAS JWT Y ROLES
+Fecha: mar 09 jun 2026 20:13:50 -04
+
+LOGIN ADMIN:
+{
+  "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlcyI6WyJST0xFX0FETUlOIl0sInN1YiI6ImFkbWluIiwiaWF0IjoxNzgxMDUwNDMxLCJleHAiOjE3ODEwNTQwMzF9.vsrikgldUMPvKsiQS76tp0_XTLaEiR61jlFqlmXDTSpcbcseTO0Qrp7CJPxB5pqO",
+  "username": "admin",
+  "roles": [
+    "ROLE_ADMIN"
+  ]
+}
+
+SIN TOKEN A /api/usuarios:
+HTTP 403
+
+ADMIN A /api/usuarios:
+HTTP 200
+
+EMPLEADO A /api/usuarios:
+HTTP 403
+
+CLIENTE A /api/usuarios:
+HTTP 403
+
+CLIENTE GET /api/productos:
+HTTP 200
+
+CLIENTE POST /api/productos:
+HTTP 403
+
+EMPLEADO GET /api/inventario:
+HTTP 200
+
+CLIENTE GET /api/inventario:
+HTTP 403
+

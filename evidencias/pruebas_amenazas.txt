@@ -1,0 +1,96 @@
+EVIDENCIA DE PRUEBAS DE AMENAZAS COMUNES
+Fecha: mar 09 jun 2026 20:20:18 -04
+
+TOKEN ADMIN GENERADO:
+TOKEN_LENGTH=182
+
+1. PRUEBA XSS EN /api/categorias
+Payload: <script>alert(1)</script>
+HTTP/1.1 400 
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: SAMEORIGIN
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 44
+Date: Wed, 10 Jun 2026 00:20:19 GMT
+Connection: close
+
+Entrada rechazada por contenido no permitido
+
+2. PRUEBA XSS CON EVENTO ONERROR EN /api/categorias
+Payload: <img src=x onerror=alert(1)>
+HTTP/1.1 400 
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: SAMEORIGIN
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 44
+Date: Wed, 10 Jun 2026 00:20:19 GMT
+Connection: close
+
+Entrada rechazada por contenido no permitido
+
+3. PRUEBA SQL INJECTION EN LOGIN
+Payload username: admin'\'' OR '\''1'\''='\''1
+HTTP/1.1 403 
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: SAMEORIGIN
+Content-Length: 0
+Date: Wed, 10 Jun 2026 00:20:19 GMT
+
+
+
+4. PRUEBA SQL INJECTION EN /api/categorias
+Payload: DROP TABLE usuario
+HTTP/1.1 400 
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: SAMEORIGIN
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 44
+Date: Wed, 10 Jun 2026 00:20:19 GMT
+Connection: close
+
+Entrada rechazada por contenido no permitido
+
+5. PRUEBA CSRF SIMULADA SIN TOKEN JWT
+POST sin Authorization a /api/categorias
+HTTP/1.1 403 
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: SAMEORIGIN
+Content-Length: 0
+Date: Wed, 10 Jun 2026 00:20:19 GMT
+
+
+
+6. PRUEBA TOKEN INVALIDO
+GET con token invalido a /api/usuarios
+HTTP/1.1 403 
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: SAMEORIGIN
+Content-Length: 0
+Date: Wed, 10 Jun 2026 00:20:19 GMT
+
+
+
